@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Para ti</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:black;
+background-image:url("fondo.png");
+background-size:cover;
+background-position:center;
+}
+
+/* capa oscura */
+#capa{
+background:rgba(0,0,0,0.75);
+height:100vh;
+padding-top:60px;
+}
+
+/* botones */
+button{
+padding:14px 22px;
+font-size:18px;
+margin:10px;
+border:2px solid white;
+border-radius:10px;
+background:black;
+color:white;
+cursor:pointer;
+}
+
+#no{
+position:absolute;
+}
+
+/* cartas */
+.carta{
+display:none;
+width:320px;
+margin:15px auto;
+border:2px solid white;
+}
+
+/* 🌧️ lluvia */
+#lluvia {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+overflow: hidden;
+z-index: 999;
+}
+
+.animal {
+position: absolute;
+top: -60px;
+width: 50px;
+animation: caer linear forwards;
+}
+
+@keyframes caer {
+to {
+transform: translateY(110vh) rotate(360deg);
+}
+}
+</style> 
+</head>
+
+<body>
+
+<div id="capa">
+
+<h1 id="titulo">¿Te gustaría ser mi San Valentín?</h1>
+
+<button id="si" onclick="acepta1()">Sí</button>
+<button id="no" onmouseover="huir()" ontouchstart="huir()">No</button>
+
+<!-- primeras cartas -->
+<div id="bloque1" style="display:none;">
+<img src="carta1.png" class="carta" id="c1">
+<img src="carta2.png" class="carta" id="c2">
+<br>
+<button onclick="pregunta2()">Siguiente</button>
+</div>
+
+<!-- pregunta 2 -->
+<div id="pregunta2" style="display:none;">
+<h2>¿Vas a eliminar a tus amigos?</h2>
+<button onclick="acepta2()">Sí</button>
+<button onclick="infiel()">No</button>
+</div>
+
+<!-- ultimas cartas -->
+<div id="bloque2" style="display:none;">
+<img src="carta3.png" class="carta" id="c3">
+<img src="carta4.png" class="carta" id="c4">
+<br>
+<button onclick="final()">Listo</button>
+</div>
+
+<!-- 🔒 FINAL OCULTO -->
+<div id="finalReal" style="display:none; text-align:center; margin-top:40px;">
+<img src="dibujo.png" style="max-width:80%; border-radius:12px;">
+
+<div style="margin-top:20px;">
+<a href="https://youtu.be/DiebMve1NJo?si=s8N1NKBj2qYf8iC8" target="_blank" 
+style="font-size:18px; text-decoration:none; color:#ff4d6d;">
+▶ Escuchar canción
+</a>
+</div>
+</div>
+
+<audio id="musica" src="musica.mp3"></audio>
+
+</div>
+
+<!-- lluvia -->
+<div id="lluvia"></div>
+
+<script>
+function acepta1(){
+document.getElementById("musica").play();
+
+document.getElementById("si").style.display="none";
+document.getElementById("no").style.display="none";
+document.getElementById("titulo").style.display="none";
+
+document.getElementById("bloque1").style.display="block";
+document.getElementById("c1").style.display="block";
+document.getElementById("c2").style.display="block";
+}
+
+function huir(){
+let x=Math.random()*window.innerWidth;
+let y=Math.random()*window.innerHeight;
+
+let boton=document.getElementById("no");
+boton.style.left=x+"px";
+boton.style.top=y+"px";
+}
+
+function pregunta2(){
+document.getElementById("bloque1").style.display="none";
+document.getElementById("pregunta2").style.display="block";
+}
+
+function acepta2(){
+document.getElementById("pregunta2").style.display="none";
+document.getElementById("bloque2").style.display="block";
+document.getElementById("c3").style.display="block";
+document.getElementById("c4").style.display="block";
+}
+
+function infiel(){
+alert("Infiel.");
+}
+
+function final(){
+document.getElementById("bloque2").style.display="none";
+document.getElementById("finalReal").style.display="block";
+}
+
+/* lluvia */
+const lluvia = document.getElementById("lluvia");
+
+function crearAnimal() {
+const animal = document.createElement("img");
+
+const imagenes = ["gato.png", "conejo.png"];
+animal.src = imagenes[Math.floor(Math.random() * imagenes.length)];
+
+animal.classList.add("animal");
+animal.style.left = Math.random() * window.innerWidth + "px";
+animal.style.animationDuration = (3 + Math.random() * 5) + "s";
+animal.style.width = (30 + Math.random() * 40) + "px";
+
+lluvia.appendChild(animal);
+
+setTimeout(() => {
+animal.remove();
+}, 8000);
+}
+
+setInterval(crearAnimal, 400);
+</script>
+
+</body>
+</html>
